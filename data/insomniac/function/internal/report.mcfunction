@@ -1,0 +1,11 @@
+# MadCat | insomniac:internal/report
+# Tell @s only about settings that get in the way of alerts
+
+execute if score #enabled insomniac.cfg matches 0 run tellraw @s ["",{text:"Phantom Alert",bold:true,color:"dark_aqua"},{text:": ",color:"gray"},{text:"Alerts are turned off for everyone. An admin can turn them on with /function insomniac:enable",color:"gold"}]
+execute if score #time_ok insomniac.cfg matches 0 run tellraw @s ["",{text:"Phantom Alert",bold:true,color:"dark_aqua"},{text:": ",color:"gray"},{text:"The time of day could not be read, so alerts are paused.",color:"gold"}]
+execute if score #spawn_phantoms insomniac.cfg matches 0 run tellraw @s ["",{text:"Phantom Alert",bold:true,color:"dark_aqua"},{text:": ",color:"gray"},{text:"The game rule spawn_phantoms is off, so alerts are paused.",color:"gold"}]
+execute if score #spawn_mobs insomniac.cfg matches 0 run tellraw @s ["",{text:"Phantom Alert",bold:true,color:"dark_aqua"},{text:": ",color:"gray"},{text:"The game rule spawn_mobs is off, so alerts are paused.",color:"gold"}]
+execute if score #spawn_monsters insomniac.cfg matches 0 run tellraw @s ["",{text:"Phantom Alert",bold:true,color:"dark_aqua"},{text:": ",color:"gray"},{text:"The game rule spawn_monsters is off, so alerts are paused.",color:"gold"}]
+execute if score #difficulty insomniac.cfg matches 0 run tellraw @s ["",{text:"Phantom Alert",bold:true,color:"dark_aqua"},{text:": ",color:"gray"},{text:"The difficulty is Peaceful, so alerts are paused.",color:"gold"}]
+execute if score #advance_time insomniac.cfg matches 0 run tellraw @s ["",{text:"Phantom Alert",bold:true,color:"dark_aqua"},{text:": ",color:"gray"},{text:"The game rule advance_time is off. Night will not come again, so nightly alerts will not repeat.",color:"gold"}]
+execute if score #feedback insomniac.cfg matches 1 run tellraw @s ["",{text:"Phantom Alert",bold:true,color:"dark_aqua"},{text:": ",color:"gray"},{text:"Optional: players and operators see a short \"Triggered\" message when someone toggles alerts. To hide it for the whole world, use ",color:"gray"},{text:"/gamerule send_command_feedback false",color:"aqua",underlined:true,click_event:{action:"suggest_command",command:"/gamerule send_command_feedback false"},hover_event:{action:"show_text",value:"Put this command in chat. Press Enter to run it"}}]

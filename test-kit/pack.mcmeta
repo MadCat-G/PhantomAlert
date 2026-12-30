@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Phantom Alert test kit. Time controls and a score sidebar (not for survival play)",
+    "min_format": 94,
+    "max_format": 129
+  }
+}
